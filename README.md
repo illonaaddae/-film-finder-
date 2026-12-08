@@ -17,7 +17,7 @@ Film Finder is a modern web application that lets you discover random movies by 
 The browser never sees the TMDB API key. All TMDB requests go through the serverless function in `api/tmdb.js`, which adds the key from the `TMDB_API_KEY` environment variable.
 
 1. Get a [TMDB API key](https://www.themoviedb.org/settings/api).
-2. **Deploying on Vercel:** add `TMDB_API_KEY` under Project Settings > Environment Variables.
+2. **Deploying on Vercel:** add `TMDB_API_KEY` under Project Settings > Environment Variables. `vercel.json` serves the repo root (where `index.html` lives) instead of Vercel's default `public` directory.
 3. **Running locally:** copy `.env.example` to `.env`, set `TMDB_API_KEY`, and run `npx vercel dev`.
 
 ## Demo

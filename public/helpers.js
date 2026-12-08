@@ -66,7 +66,7 @@ const createMoviePoster = (posterPath) => {
 const createMovieTitle = (title) => {
   const titleHeader = document.createElement("h1");
   titleHeader.setAttribute("id", "movieTitle");
-  titleHeader.innerHTML = title;
+  titleHeader.textContent = title;
 
   return titleHeader;
 };
@@ -75,7 +75,7 @@ const createMovieTitle = (title) => {
 const createMovieOverview = (overview) => {
   const overviewParagraph = document.createElement("p");
   overviewParagraph.setAttribute("id", "movieOverview");
-  overviewParagraph.innerHTML = overview;
+  overviewParagraph.textContent = overview;
 
   return overviewParagraph;
 };
@@ -97,9 +97,11 @@ const createReleaseDate = (date) => {
 const createCastList = (castArr) => {
   const castP = document.createElement("p");
   castP.setAttribute("id", "movieCast");
-  castP.innerHTML = `<span class="cast-label">Cast:</span> ${castArr.join(
-    ", "
-  )}`;
+  const castLabel = document.createElement("span");
+  castLabel.className = "cast-label";
+  castLabel.textContent = "Cast:";
+  castP.appendChild(castLabel);
+  castP.appendChild(document.createTextNode(` ${castArr.join(", ")}`));
   return castP;
 };
 

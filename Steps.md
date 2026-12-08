@@ -58,7 +58,7 @@ Check the [TMDB documentation](https://developers.themoviedb.org/3/genres/get-m
   Query strings start out with a question mark, ?, followed by the key/value pairs. The format looks like this:
 
   ``` js
-   mconst tmdbKey = "91658a93df8a03fa45994887fad95a7f";
+   const requestParams = `?api_key=${tmdbKey}`;
   
   ```
 To concatenate strings together you can use template literals.

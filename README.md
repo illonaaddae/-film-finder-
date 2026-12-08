@@ -14,19 +14,11 @@ Film Finder is a modern web application that lets you discover random movies by 
 
 ## Setup
 
-1. Create a file at `public/api-key.js` with the following content:
+The browser never sees the TMDB API key. All TMDB requests go through the serverless function in `api/tmdb.js`, which adds the key from the `TMDB_API_KEY` environment variable.
 
-   ```js
-   const tmdbKey = "YOUR_TMDB_API_KEY_HERE";
-   ```
-
-## API Key Notice
-
-This project includes a TMDB API key for demonstration and educational purposes only.  
-If you fork or clone this repository, you are encouraged to use your own TMDB API key.  
-You may remove or replace the provided key at any time.
-
-**Never use this key for production or commercial purposes.**
+1. Get a [TMDB API key](https://www.themoviedb.org/settings/api).
+2. **Deploying on Vercel:** add `TMDB_API_KEY` under Project Settings > Environment Variables.
+3. **Running locally:** copy `.env.example` to `.env`, set `TMDB_API_KEY`, and run `npx vercel dev`.
 
 ## Demo
 
@@ -45,7 +37,7 @@ You may remove or replace the provided key at any time.
 ### Prerequisites
 
 - Modern web browser (Chrome, Firefox, Edge, Safari)
-- [TMDB API Key](https://www.themoviedb.org/documentation/api) (already included in the code for demo purposes)
+- [TMDB API Key](https://www.themoviedb.org/documentation/api), set as the `TMDB_API_KEY` environment variable
 
 ### Installation
 
@@ -56,8 +48,8 @@ You may remove or replace the provided key at any time.
    cd film-finder
    ```
 
-2. **Open the project:**
-   - Open `index.html` in your browser.
+2. **Run the project:**
+   - Set `TMDB_API_KEY` in `.env` (see Setup) and run `npx vercel dev`, then open the URL it prints.
 
 ### Usage
 
@@ -69,7 +61,7 @@ You may remove or replace the provided key at any time.
 
 ### Customization
 
-- **API Key:** Replace the TMDB API key in `public/script.js` with your own for production use.
+- **API Key:** Set your own key in the `TMDB_API_KEY` environment variable; never put it in client-side code.
 - **Styling:** Edit `public/style.css` to further customize the look and feel.
 
 ## Technologies Used
@@ -82,6 +74,8 @@ You may remove or replace the provided key at any time.
 ## Folder Structure
 
 ```
+/api
+  ├── tmdb.js
 /public
   ├── helpers.js
   ├── script.js

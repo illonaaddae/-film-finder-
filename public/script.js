@@ -1,12 +1,15 @@
-const tmdbKey = "91658a93df8a03fa45994887fad95a7f";
+const tmdbProxyUrl = "/api/tmdb";
 
-const tmdbBaseUrl = "https://api.themoviedb.org/3";
+const buildTmdbUrl = (path, params = {}) => {
+  const query = new URLSearchParams({ path, ...params });
+  return `${tmdbProxyUrl}?${query}`;
+};
+
 const playBtn = document.getElementById("playBtn");
 
 const getGenres = async () => {
   const genreRequestEndpoint = "/genre/movie/list";
-  const requestParams = `?api_key=${tmdbKey}`;
-  const urlToFetch = `${tmdbBaseUrl}${genreRequestEndpoint}${requestParams}`;
+  const urlToFetch = buildTmdbUrl(genreRequestEndpoint);
 
   try {
     const response = await fetch(urlToFetch);
@@ -23,9 +26,9 @@ const getGenres = async () => {
 const getMovies = async () => {
   const selectedGenre = getSelectedGenre();
   const discoverMovieEndpoint = "/discover/movie";
-  const requestParams = `?api_key=${tmdbKey}&with_genres=${selectedGenre}`;
-
-  const urlToFetch = `${tmdbBaseUrl}${discoverMovieEndpoint}${requestParams}`;
+  const urlToFetch = buildTmdbUrl(discoverMovieEndpoint, {
+    with_genres: selectedGenre,
+  });
 
   try {
     const response = await fetch(urlToFetch);
@@ -42,9 +45,7 @@ const getMovies = async () => {
 const getMovieInfo = async (movie) => {
   const movieId = movie.id;
   const movieEndpoint = `/movie/${movieId}`;
-
-  const requestParams = `?api_key=${tmdbKey}`;
-  const urlToFetch = `${tmdbBaseUrl}${movieEndpoint}${requestParams}`;
+  const urlToFetch = buildTmdbUrl(movieEndpoint);
 
   try {
     const response = await fetch(urlToFetch);
@@ -59,8 +60,8 @@ const getMovieInfo = async (movie) => {
 
 // Fetch cast for a movie
 const getMovieCast = async (movieId) => {
-  const creditsEndpoint = `/movie/${movieId}/credits?api_key=${tmdbKey}`;
-  const urlToFetch = `${tmdbBaseUrl}${creditsEndpoint}`;
+  const creditsEndpoint = `/movie/${movieId}/credits`;
+  const urlToFetch = buildTmdbUrl(creditsEndpoint);
   try {
     const response = await fetch(urlToFetch);
     if (response.ok) {
